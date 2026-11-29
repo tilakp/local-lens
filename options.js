@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, loadSettings, saveSettings } from './lib/defaults.js';
+import { DEFAULT_SETTINGS, loadSettings, saveSettings, defaultProfile, isEdited } from './lib/defaults.js';
 
 const $ = (id) => document.getElementById(id);
 let profiles = [];
@@ -23,10 +23,21 @@ function renderProfiles() {
   box.innerHTML = '';
   profiles.forEach((p, i) => {
     const node = $('profileTpl').content.cloneNode(true);
+    const badge = node.querySelector('[data-edited]');
+    const restore = node.querySelector('[data-act="restore"]');
+    const showEdited = () => (badge.hidden = restore.hidden = !isEdited(p));
     node.querySelectorAll('[data-k]').forEach((el) => {
       el.value = p[el.dataset.k];
-      el.addEventListener('input', () => (p[el.dataset.k] = el.value));
+      el.addEventListener('input', () => {
+        p[el.dataset.k] = el.value;
+        showEdited();
+      });
     });
+    showEdited();
+    restore.onclick = () => {
+      profiles[i] = structuredClone(defaultProfile(p.id));
+      renderProfiles();
+    };
     node.querySelector('[data-act="remove"]').onclick = () => {
       profiles.splice(i, 1);
       renderProfiles();

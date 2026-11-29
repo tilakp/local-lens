@@ -16,6 +16,7 @@
     .hint { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
     .bar { display: flex; gap: 8px; margin: 16px 0; align-items: center; }
     #saved { color: var(--muted); font-size: 13px; }
+    .badge { margin-left: auto; padding: 2px 8px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -38,7 +39,8 @@
   </div>
 
   <h2>Site profiles</h2>
-  <p class="hint">The first profile whose URL pattern (a regular expression) matches the page is used. You can also pick a profile by hand in the side panel.</p>
+  <p class="hint">The first profile whose URL pattern (a regular expression) matches the page is used. You can also pick a profile by hand in the side panel.
+  Only your changes are saved. Built-in profiles that you do not edit get improvements from extension updates.</p>
   <div id="profiles"></div>
   <button id="addProfile">Add profile</button>
 
@@ -69,7 +71,11 @@
       </div>
       <label>Prompt</label>
       <textarea data-k="prompt" rows="14"></textarea>
-      <div class="bar"><button data-act="up">Move up</button><button data-act="remove">Remove</button></div>
+      <div class="bar">
+        <button data-act="up">Move up</button><button data-act="remove">Remove</button>
+        <span class="badge" data-edited hidden>Edited</span>
+        <button data-act="restore" hidden title="Use the built-in version of this profile, including future updates">Restore default</button>
+      </div>
     </fieldset>
   </template>
 

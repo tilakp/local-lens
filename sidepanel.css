@@ -1,58 +1,137 @@
 body { margin: 0; font-size: 14px; line-height: 1.5; }
 
+/* ---------- Top bar ---------- */
 .bar {
   position: sticky;
   top: 0;
-  z-index: 1;
-  display: grid;
-  gap: 8px;
-  padding: 12px 14px 10px;
-  background: var(--bg);
+  z-index: 2;
+  padding: 12px 12px 10px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
-.row { display: flex; gap: 6px; margin: 0; }
-.row select, .row input { flex: 1; min-width: 0; }
+.row { display: flex; gap: 6px; }
+.row select { flex: 1; min-width: 0; }
 
-.meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--muted);
-}
-.meta a { color: var(--muted); }
-.meta a:hover { color: var(--accent); }
-
-#status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 18px;
-  padding: 10px 16px 0;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-#status.busy::before {
-  content: '';
+button.icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  padding: 0;
   flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulse 1.2s ease-in-out infinite;
+  color: var(--muted);
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
 }
-@keyframes pulse { 50% { opacity: 0.25; } }
+button.icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+button.icon:hover { color: var(--text); }
+button.icon.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+button.icon.small { width: 28px; height: 28px; border-color: transparent; background: transparent; }
+button.icon.small:hover { background: var(--surface); border-color: var(--border); }
+
+/* Thin moving line under the bar while the model works. */
+body.busy .bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff5a5f, #ffb020, #1e9bff, transparent);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: sweep 1.4s ease-in-out infinite;
+}
+@keyframes sweep { from { background-position: -50% 0; } to { background-position: 150% 0; } }
+
+/* ---------- Ask drawer ---------- */
+.drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.22s ease;
+}
+.drawer.open { grid-template-rows: 1fr; }
+.drawer > form { overflow: hidden; min-height: 0; }
+.drawer.open > form { padding-top: 10px; }
+
+#question {
+  display: block;
+  width: 100%;
+  min-height: 92px;
+  max-height: 240px;
+  padding: 10px 12px;
+  resize: none;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chips button {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.chips button:hover { color: var(--accent); border-color: var(--accent); }
+.ask-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hint { font-size: 12px; color: var(--muted); }
+kbd {
+  display: inline-block;
+  min-width: 14px;
+  padding: 0 4px;
+  margin-right: 2px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font: 11px/16px var(--font);
+  text-align: center;
+}
+
+/* ---------- Result ---------- */
+#result header { padding: 16px 16px 0; }
+.question {
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+.question::before {
+  content: 'You asked';
+  display: block;
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.title-row { display: flex; align-items: flex-start; gap: 6px; }
+#resultTitle {
+  flex: 1;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#status { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
 #status.error { color: var(--error); white-space: pre-wrap; }
 
 /* Summary text: tuned for reading. */
-#output { padding: 2px 16px 40px; font-size: 15px; line-height: 1.65; }
-#output:empty::before {
-  content: 'Click Summarize, or ask a question about this page.';
-  display: block;
-  padding: 32px 8px;
-  text-align: center;
-  font-size: 13.5px;
-  color: var(--muted);
-}
+#output { padding: 0 16px 40px; font-size: 15px; line-height: 1.65; }
 /* The Markdown renderer shifts levels by one: ## -> h3, ### -> h4. */
 #output h2, #output h3 {
   margin: 26px 0 8px;
@@ -64,7 +143,7 @@ body { margin: 0; font-size: 14px; line-height: 1.5; }
 }
 #output h4 { margin: 20px 0 4px; font-size: 15.5px; font-weight: 700; }
 #output h5 { margin: 16px 0 4px; font-size: 15px; font-weight: 700; }
-#output > :first-child { margin-top: 14px; }
+#output > :first-child { margin-top: 18px; }
 #output p { margin: 0 0 10px; }
 #output ul, #output ol { margin: 4px 0 12px; padding-left: 18px; }
 #output li { margin: 6px 0; }
@@ -76,3 +155,21 @@ body { margin: 0; font-size: 14px; line-height: 1.5; }
   background: rgba(127, 127, 127, 0.14);
   font: 13px var(--mono);
 }
+
+/* The three views use the icon colors: left/negative, neutral, right/positive. */
+:root { --view-left: #d92d3a; --view-neutral: #b06a00; --view-right: #0a6fc2; }
+@media (prefers-color-scheme: dark) {
+  :root { --view-left: #ff7a7f; --view-neutral: #ffc04d; --view-right: #5cb8ff; }
+}
+#output li[data-view='left'] { --view: var(--view-left); }
+#output li[data-view='neutral'] { --view: var(--view-neutral); }
+#output li[data-view='right'] { --view: var(--view-right); }
+#output li[data-view]::marker { color: var(--view); content: '● '; font-size: 0.8em; }
+#output li[data-view] > strong:first-child { color: var(--view); }
+
+/* ---------- Empty state ---------- */
+#empty { padding: 56px 28px; text-align: center; }
+#empty img { opacity: 0.95; }
+#empty p { margin: 14px auto 0; max-width: 260px; font-size: 15px; }
+#empty .sub { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+#result:not([hidden]) ~ #empty { display: none; }

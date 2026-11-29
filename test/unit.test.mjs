@@ -60,3 +60,51 @@ test('ask prompts include the question in both steps', () => {
   assert.ok(prompt.endsWith('Question: List all book titles'));
   assert.ok(chunkPrompt.includes('one part of a longer page') && chunkPrompt.endsWith('Question: List all book titles'));
 });
+
+// ---------- Saved settings keep only changes ----------
+import { toChanges, applyChanges, isEdited } from '../lib/defaults.js';
+
+test('no saved settings gives the defaults', () => {
+  assert.deepEqual(applyChanges(undefined), DEFAULT_SETTINGS);
+  assert.deepEqual(applyChanges(toChanges(DEFAULT_SETTINGS)), DEFAULT_SETTINGS);
+});
+
+test('edits are kept, unedited prompts follow the code', () => {
+  const full = structuredClone(DEFAULT_SETTINGS);
+  full.model = 'gemma4:12b';
+  full.profiles[0].prompt = 'My HN prompt';
+  const changes = toChanges(full);
+  assert.deepEqual(changes.values, { model: 'gemma4:12b' });
+  assert.deepEqual(changes.profileEdits, { hackernews: { prompt: 'My HN prompt' } });
+  assert.ok(!JSON.stringify(changes).includes(DEFAULT_SETTINGS.profiles[1].prompt), 'unedited prompts are not stored');
+  const loaded = applyChanges(changes);
+  assert.equal(loaded.profiles[0].prompt, 'My HN prompt');
+  assert.equal(loaded.profiles[1].prompt, DEFAULT_SETTINGS.profiles[1].prompt);
+  assert.ok(isEdited(loaded.profiles[0]) && !isEdited(loaded.profiles[1]));
+});
+
+test('a new built-in profile appears before the catch-all', () => {
+  const full = structuredClone(DEFAULT_SETTINGS);
+  full.profiles = full.profiles.filter((p) => p.id !== 'amazon'); // saved before Amazon existed
+  full.profiles.splice(2, 0, { id: 'p1', name: 'Mine', match: '^https://x\\.com/', extractor: 'page', prompt: 'x' });
+  const changes = toChanges(full, { migrating: true });
+  const ids = applyChanges(changes).profiles.map((p) => p.id);
+  assert.deepEqual(ids, ['hackernews', 'reddit', 'p1', 'amazon', 'page']);
+});
+
+test('removed built-in profiles stay removed, custom order is kept', () => {
+  const full = structuredClone(DEFAULT_SETTINGS);
+  full.profiles = [full.profiles[1], full.profiles[0], full.profiles[3]]; // drop amazon, swap first two
+  const ids = applyChanges(toChanges(full)).profiles.map((p) => p.id);
+  assert.deepEqual(ids, ['reddit', 'hackernews', 'page']);
+});
+
+test('an old full copy converts to changes only', () => {
+  const old = structuredClone(DEFAULT_SETTINGS); // version 1 stored everything
+  old.profiles[2].prompt = 'My Amazon prompt';
+  const loaded = applyChanges(old);
+  assert.equal(loaded.profiles[2].prompt, 'My Amazon prompt');
+  const changes = toChanges(loaded);
+  assert.deepEqual(Object.keys(changes.profileEdits), ['amazon']);
+  assert.deepEqual(changes.values, {});
+});
