@@ -1,17 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#14b8a6"/>
-      <stop offset="1" stop-color="#0f5f58"/>
-    </linearGradient>
-  </defs>
-  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
-  <!-- summary lines inside the lens -->
-  <g stroke="#ccfbf1" stroke-width="7" stroke-linecap="round">
-    <line x1="40" y1="44" x2="68" y2="44"/>
-    <line x1="40" y1="56" x2="68" y2="56"/>
-    <line x1="40" y1="68" x2="58" y2="68"/>
-  </g>
-  <circle cx="54" cy="56" r="31" fill="none" stroke="#fff" stroke-width="10"/>
-  <line x1="77" y1="79" x2="102" y2="104" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+<rect x="4" y="4" width="120" height="120" rx="28" fill="url(#g)"/>
+<circle cx="54" cy="56" r="34" fill="#fff"/>
+<g stroke-width="9" stroke-linecap="round"><line x1="36" y1="42" x2="72" y2="42" stroke="#ff5a5f"/><line x1="36" y1="56" x2="66" y2="56" stroke="#ffb020"/><line x1="36" y1="70" x2="72" y2="70" stroke="#1e9bff"/></g>
+<circle cx="54" cy="56" r="34" fill="none" stroke="#fff" stroke-width="8"/>
+<line x1="80" y1="82" x2="103" y2="105" stroke="#fff" stroke-width="15" stroke-linecap="round"/></svg>

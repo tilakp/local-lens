@@ -1,12 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#14b8a6"/>
-      <stop offset="1" stop-color="#0f5f58"/>
-    </linearGradient>
-  </defs>
-  <rect x="0" y="0" width="128" height="128" rx="26" fill="url(#bg)"/>
-  <line x1="42" y1="56" x2="70" y2="56" stroke="#ccfbf1" stroke-width="12" stroke-linecap="round"/>
-  <circle cx="56" cy="56" r="32" fill="none" stroke="#fff" stroke-width="16"/>
-  <line x1="80" y1="80" x2="106" y2="106" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+<rect width="128" height="128" rx="26" fill="url(#g)"/><circle cx="54" cy="54" r="42" fill="#fff"/>
+<g stroke-width="15" stroke-linecap="round"><line x1="32" y1="36" x2="76" y2="36" stroke="#ff5a5f"/><line x1="32" y1="56" x2="76" y2="56" stroke="#ffb020"/><line x1="32" y1="76" x2="76" y2="76" stroke="#1e9bff"/></g>
+<line x1="86" y1="86" x2="108" y2="108" stroke="#fff" stroke-width="20" stroke-linecap="round"/></svg>
