@@ -96,13 +96,21 @@ kbd {
 }
 
 /* ---------- Result ---------- */
+/* Reading font and size come from Settings (lib/fonts.js). font-size-adjust
+   gives every font the same lowercase height. max-width keeps lines near the
+   50 to 70 characters that reading research recommends, if the panel is wide. */
+#result {
+  max-width: 70ch;
+  font-family: var(--read-font);
+  font-size-adjust: 0.5;
+}
 #result header { padding: 16px 16px 0; }
 .question {
   margin-bottom: 12px;
   padding: 9px 12px;
   border-radius: 10px;
   background: var(--accent-soft);
-  font-size: 14px;
+  font-size: calc(var(--read-size) - 1px);
   white-space: pre-wrap;
 }
 .question::before {
@@ -119,7 +127,7 @@ kbd {
 #resultTitle {
   flex: 1;
   margin: 0;
-  font-size: 17px;
+  font-size: calc(var(--read-size) + 2px);
   line-height: 1.35;
   font-weight: 700;
   display: -webkit-box;
@@ -127,22 +135,22 @@ kbd {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-#status { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+#status { margin-top: 4px; font-family: var(--font); font-size-adjust: none; font-size: 12.5px; color: var(--muted); }
 #status.error { color: var(--error); white-space: pre-wrap; }
 
 /* Summary text: tuned for reading. */
-#output { padding: 0 16px 40px; font-size: 15px; line-height: 1.65; }
+#output { padding: 0 16px 40px; font-size: var(--read-size); line-height: 1.65; }
 /* The Markdown renderer shifts levels by one: ## -> h3, ### -> h4. */
 #output h2, #output h3 {
-  margin: 26px 0 8px;
-  font-size: 12.5px;
+  margin: 1.75em 0 0.6em;
+  font-size: 0.83em;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--muted);
 }
-#output h4 { margin: 20px 0 4px; font-size: 15.5px; font-weight: 700; }
-#output h5 { margin: 16px 0 4px; font-size: 15px; font-weight: 700; }
+#output h4 { margin: 1.3em 0 0.25em; font-size: 1.04em; font-weight: 700; }
+#output h5 { margin: 1.1em 0 0.25em; font-size: 1em; font-weight: 700; }
 #output > :first-child { margin-top: 18px; }
 #output p { margin: 0 0 10px; }
 #output ul, #output ol { margin: 4px 0 12px; padding-left: 18px; }
@@ -153,7 +161,8 @@ kbd {
   padding: 1px 4px;
   border-radius: 4px;
   background: rgba(127, 127, 127, 0.14);
-  font: 13px var(--mono);
+  font: 0.87em var(--mono);
+  font-size-adjust: none;
 }
 
 /* The three views use the icon colors: left/negative, neutral, right/positive. */

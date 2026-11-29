@@ -6,6 +6,7 @@ A Chrome extension that summarizes web pages and discussions with a local LLM th
 - **Amazon reviews:** gives the negative, positive, and neutral view for each main theme, common problems, and signs of fake reviews. On the "all reviews" page, the extension presses the page's own "Show 10 more reviews" button until all reviews are loaded (up to "Max comments"). On a product page it reads only the reviews shown there.
 - **Any other page:** summarizes the main text.
 - **Ask about the page:** click the speech bubble icon and type a question such as "List all book titles". The question runs on the same content as the summary (all comments, all reviews, or the page text). Long pages are split, each part is asked, and the answers are merged.
+- **Reading fonts and a speed test:** research found that each person reads fastest in a different font, up to 35% faster than in their slowest ([Wallace et al., ACM TOCHI 2022](https://dl.acm.org/doi/10.1145/3502222)). Settings offers 5 fonts and a text size control. **Find my fastest font** is a 3-minute test: read short passages in each font, answer a question after each, and it ranks the fonts by your reading speed.
 - **Site profiles:** each profile has a URL pattern, a content source, and a prompt. Edit them on the Settings page.
 - **Long threads:** if a thread does not fit in the model context, the extension reads it in parts, makes notes for each part, and then writes the summary from the notes.
 
@@ -65,4 +66,4 @@ node test/summarize-live.mjs <hn thread url> [model]  # full run against Ollama
 
 MIT. See [LICENSE](LICENSE).
 
-The font [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) (Braille Institute) is included under the SIL Open Font License. See [fonts/OFL.txt](fonts/OFL.txt).
+The fonts [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), [Lexend](https://github.com/googlefonts/lexend), and [Literata](https://github.com/googlefonts/literata) are included under the SIL Open Font License. See [fonts/licenses/](fonts/licenses/).

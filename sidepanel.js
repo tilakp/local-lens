@@ -2,6 +2,7 @@ import { loadSettings, findProfile } from './lib/defaults.js';
 import { extractHackerNews, extractReddit, readPageInTab, readAmazonReviewsInTab } from './lib/extractors.js';
 import { summarize, askPrompts } from './lib/summarize.js';
 import { renderMarkdown } from './lib/markdown.js';
+import { applyReadingStyle } from './lib/fonts.js';
 
 const $ = (id) => document.getElementById(id);
 const results = new Map(); // url -> last result, kept while the panel is open
@@ -89,6 +90,7 @@ function updateHints() {
 
 async function refresh() {
   settings = await loadSettings();
+  applyReadingStyle(settings);
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   const url = tab?.url || '';
   const detected = findProfile(settings.profiles, url);

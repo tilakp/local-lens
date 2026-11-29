@@ -1,4 +1,5 @@
 import { DEFAULT_SETTINGS, loadSettings, saveSettings, defaultProfile, isEdited } from './lib/defaults.js';
+import { FONTS } from './lib/fonts.js';
 
 const $ = (id) => document.getElementById(id);
 let profiles = [];
@@ -50,7 +51,39 @@ function renderProfiles() {
   });
 }
 
+function selectedFont() {
+  return document.querySelector('input[name=font]:checked')?.value || DEFAULT_SETTINGS.font;
+}
+
+function updatePreview() {
+  $('textSizeValue').textContent = $('textSize').value;
+  $('fontPreview').style.fontFamily = FONTS[selectedFont()].stack;
+  $('fontPreview').style.fontSize = `${$('textSize').value}px`;
+}
+
+function renderFonts(current) {
+  $('fontList').innerHTML = '';
+  for (const [key, f] of Object.entries(FONTS)) {
+    const label = document.createElement('label');
+    label.className = 'font-option';
+    label.innerHTML = `<input type="radio" name="font"><span class="font-name"></span><span class="hint"></span>`;
+    label.querySelector('input').value = key;
+    label.querySelector('input').checked = key === current;
+    label.querySelector('.font-name').textContent = f.name;
+    label.querySelector('.font-name').style.fontFamily = f.stack;
+    label.querySelector('.hint').textContent = f.note;
+    label.querySelector('input').addEventListener('change', updatePreview);
+    $('fontList').append(label);
+  }
+}
+
+$('textSize').addEventListener('input', updatePreview);
+$('fontTest').addEventListener('click', () => chrome.tabs.create({ url: 'fonttest.html' }));
+
 function render(s) {
+  renderFonts(s.font);
+  $('textSize').value = s.textSize;
+  updatePreview();
   $('ollamaUrl').value = s.ollamaUrl;
   $('numCtx').value = s.numCtx;
   $('maxComments').value = s.maxComments;
@@ -79,6 +112,8 @@ $('save').onclick = async () => {
     model: $('model').value,
     numCtx: Number($('numCtx').value),
     maxComments: Number($('maxComments').value),
+    font: selectedFont(),
+    textSize: Number($('textSize').value),
     chunkPrompt: $('chunkPrompt').value,
     profiles,
   });
@@ -92,3 +127,11 @@ $('reset').onclick = () => {
 };
 
 render(await loadSettings());
+chrome.storage.onChanged.addListener(async (c) => {
+  if (c.settings) {
+    const s = await loadSettings();
+    renderFonts(s.font);
+    $('textSize').value = s.textSize;
+    updatePreview();
+  }
+});

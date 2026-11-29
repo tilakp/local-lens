@@ -108,3 +108,23 @@ test('an old full copy converts to changes only', () => {
   assert.deepEqual(Object.keys(changes.profileEdits), ['amazon']);
   assert.deepEqual(changes.values, {});
 });
+
+// ---------- Font test scoring ----------
+import { rankFonts, FONTS } from '../lib/fonts.js';
+
+test('fastest font wins, wrong answers do not count', () => {
+  const runs = [
+    { trials: [{ font: 'lexend', wpm: 300, correct: true }, { font: 'literata', wpm: 400, correct: false }, { font: 'atkinson', wpm: 250, correct: true }] },
+    { trials: [{ font: 'lexend', wpm: 280, correct: true }, { font: 'literata', wpm: 260, correct: true }, { font: 'atkinson', wpm: 270, correct: true }] },
+  ];
+  const r = rankFonts(runs);
+  assert.deepEqual(r.map((f) => [f.font, f.wpm, f.missed]), [['lexend', 290, 0], ['literata', 260, 1], ['atkinson', 260, 0]]);
+  assert.equal(rankFonts([{ trials: [{ font: 'lexend', wpm: 300, correct: false }] }])[0].wpm, null);
+  assert.equal(rankFonts([{ trials: [{ font: 'lexend', wpm: 3000, correct: true }] }])[0].wpm, null, 'skimming does not count');
+  assert.equal(rankFonts([{ trials: [{ font: 'lexend', wpm: 20, correct: true }] }])[0].wpm, null, 'interrupted does not count');
+});
+
+test('default font and settings keys exist', () => {
+  assert.ok(FONTS[DEFAULT_SETTINGS.font]);
+  assert.ok(DEFAULT_SETTINGS.textSize >= 13 && DEFAULT_SETTINGS.textSize <= 21);
+});

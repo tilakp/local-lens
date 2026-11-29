@@ -1,8 +1,7 @@
 /* Shared font and colors for the side panel and the settings page. */
 
-/* Atkinson Hyperlegible Next (Braille Institute, SIL OFL, see fonts/OFL.txt).
-   Chosen because summaries quote usernames and product names, and this font
-   keeps l / I / 1 and 0 / O clearly different. */
+/* Reading fonts (SIL OFL, see fonts/licenses/). Atkinson Hyperlegible Next is
+   also the UI font. The reader picks the reading font in Settings. */
 @font-face {
   font-family: 'Atkinson Hyperlegible Next';
   src: url('fonts/AtkinsonHyperlegibleNext.ttf') format('truetype');
@@ -17,10 +16,32 @@
   font-style: italic;
   font-display: block;
 }
+@font-face {
+  font-family: 'Lexend';
+  src: url('fonts/Lexend.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Literata';
+  src: url('fonts/Literata.ttf') format('truetype');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Literata';
+  src: url('fonts/Literata-Italic.ttf') format('truetype');
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: block;
+}
 
 :root {
   color-scheme: light dark;
   --font: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --read-font: var(--font); /* set from Settings, see lib/fonts.js */
+  --read-size: 15px;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --bg: #fafaf9;
   --surface: #ffffff;

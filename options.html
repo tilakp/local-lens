@@ -16,11 +16,37 @@
     .hint { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
     .bar { display: flex; gap: 8px; margin: 16px 0; align-items: center; }
     #saved { color: var(--muted); font-size: 13px; }
+    .fonts { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 10px; }
+    .font-option { display: block; margin: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); cursor: pointer; font-weight: 400; }
+    .font-option:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .font-option input { position: absolute; opacity: 0; width: auto; }
+    .font-option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .font-name { display: block; font-size: 17px; font-size-adjust: 0.5; }
+    .reading-row { align-items: end; margin-top: 6px; }
+    input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--accent); }
+    .font-preview { margin: 14px 0 0; padding: 14px 16px; max-width: 46ch; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); line-height: 1.65; font-size-adjust: 0.5; }
     .badge { margin-left: auto; padding: 2px 8px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; }
   </style>
 </head>
 <body>
   <h1>Local Lens settings</h1>
+
+  <h2>Reading</h2>
+  <p class="hint">Research found that each person reads fastest in a different font, up to 35% faster than in their slowest,
+  and that the font people like best is often not their fastest. Take the short test to find yours.</p>
+  <div class="fonts" id="fontList"></div>
+  <div class="row reading-row">
+    <div>
+      <label for="textSize">Text size: <span id="textSizeValue"></span> px</label>
+      <input id="textSize" type="range" min="13" max="21" step="1">
+    </div>
+    <div style="flex: none"><button id="fontTest" type="button">Find my fastest font</button></div>
+  </div>
+  <p id="fontPreview" class="font-preview">
+    <strong>Left view:</strong> the 2024 model is 10% slower and "not worth the upgrade" (l0b0). Others say it is the best one yet (Il1ana).
+  </p>
+
+  <h2>Model</h2>
 
   <div class="row">
     <div><label for="ollamaUrl">Ollama URL</label><input id="ollamaUrl"></div>
