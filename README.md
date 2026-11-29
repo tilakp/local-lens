@@ -14,7 +14,7 @@ A Chrome extension that summarizes web pages and discussions with a local LLM th
 1. Install Ollama and get the model:
 
    ```sh
-   ollama pull gemma4:12b
+   ollama pull gemma4:e4b
    ```
 
 2. Let Chrome extensions call Ollama. Ollama refuses requests from extensions (HTTP 403) unless you allow them:
@@ -39,7 +39,17 @@ If you used an earlier version, click **Reset to defaults** and then **Save** on
 
 ## Model choice
 
-The default is `gemma4:12b` (8 GB download). It fits a Mac with 24 GB memory with room for a 32K token context. On a Mac with more memory or disk, try a larger model and select it in Settings.
+The default is `gemma4:e4b` (6.6 GB download). Measured on a base Apple M2 with 24 GB memory:
+
+| Model | Reads (tokens/s) | 143-comment thread | Notes |
+|---|---|---|---|
+| `gemma4:e4b` | 453 | 77 s | Best balance. Close to the 12B in quality. |
+| `gemma4:12b` | 43 | 233 s | Most accurate, but too slow for long threads on a base M2. |
+| `qwen3.5:4b` | 294 | 124 s | Follows the template less well and adds facts that are not in the thread. |
+
+A 549-comment Hacker News thread takes about 4 minutes with `gemma4:e4b`.
+
+For this extension, reading speed matters most, because a long thread is 30K to 100K tokens. A base M2 has 100 GB/s memory bandwidth. On an M-series Pro, Max, or Ultra chip, `gemma4:12b` or a larger model is a good choice. Select it in Settings.
 
 ## Development
 
