@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Local Lens settings</title>
+  <style>
+    :root { color-scheme: light dark; font: 14px/1.5 system-ui, sans-serif; }
+    body { max-width: 820px; margin: 24px auto; padding: 0 16px; }
+    label { display: block; margin: 10px 0 2px; font-weight: 600; }
+    input, select, textarea { width: 100%; box-sizing: border-box; font: inherit; }
+    textarea { font: 12px/1.4 ui-monospace, monospace; }
+    .row { display: flex; gap: 12px; } .row > div { flex: 1; }
+    fieldset { margin: 16px 0; border: 1px solid rgba(127,127,127,0.4); border-radius: 6px; }
+    .hint { font-size: 12px; opacity: 0.7; }
+    .bar { display: flex; gap: 8px; margin: 16px 0; align-items: center; }
+  </style>
+</head>
+<body>
+  <h1>Local Lens settings</h1>
+
+  <div class="row">
+    <div><label for="ollamaUrl">Ollama URL</label><input id="ollamaUrl"></div>
+    <div>
+      <label for="model">Model</label>
+      <select id="model"></select>
+      <div class="hint" id="modelHint"></div>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label for="numCtx">Context window (tokens)</label><input id="numCtx" type="number" step="1024">
+      <div class="hint">Larger fits more comments in one pass but uses more memory. 32768 suits 24 GB.</div>
+    </div>
+    <div><label for="maxComments">Max comments to load</label><input id="maxComments" type="number"></div>
+  </div>
+
+  <h2>Site profiles</h2>
+  <p class="hint">The first profile whose URL pattern (a regular expression) matches the page is used. You can also pick a profile by hand in the side panel.</p>
+  <div id="profiles"></div>
+  <button id="addProfile">Add profile</button>
+
+  <label for="chunkPrompt">Long-thread prompt</label>
+  <div class="hint">When a thread is too long for one pass, each part goes through this prompt first. The profile prompt then runs on the notes.</div>
+  <textarea id="chunkPrompt" rows="8"></textarea>
+
+  <div class="bar">
+    <button id="save">Save</button>
+    <button id="reset">Reset to defaults</button>
+    <span id="saved"></span>
+  </div>
+
+  <template id="profileTpl">
+    <fieldset>
+      <div class="row">
+        <div><label>Name</label><input data-k="name"></div>
+        <div><label>URL pattern</label><input data-k="match"></div>
+        <div>
+          <label>Content source</label>
+          <select data-k="extractor">
+            <option value="hackernews">Hacker News thread (all comments)</option>
+            <option value="reddit">Reddit thread (all comments)</option>
+            <option value="amazon">Amazon reviews (all on the reviews page)</option>
+            <option value="page">Page text</option>
+          </select>
+        </div>
+      </div>
+      <label>Prompt</label>
+      <textarea data-k="prompt" rows="14"></textarea>
+      <div class="bar"><button data-act="up">Move up</button><button data-act="remove">Remove</button></div>
+    </fieldset>
+  </template>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

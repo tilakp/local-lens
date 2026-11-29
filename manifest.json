@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Local Lens",
+  "version": "0.1.0",
+  "description": "Summarize web pages and discussions with a local LLM (Ollama). Nothing leaves your computer.",
+  "permissions": ["sidePanel", "storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "options_page": "options.html",
+  "action": { "default_title": "Open Local Lens" }
+}

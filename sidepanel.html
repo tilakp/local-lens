@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Local Lens</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <select id="profile" title="Prompt profile for this page"></select>
+    <button id="run">Summarize</button>
+    <button id="stop" hidden>Stop</button>
+  </header>
+  <form id="askForm">
+    <input id="question" placeholder="Ask about this page, e.g. List all book titles">
+    <button id="ask">Ask</button>
+  </form>
+  <div id="meta"><span id="model"></span> · <a href="#" id="options">Settings</a></div>
+  <div id="status"></div>
+  <article id="output"></article>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
