@@ -1,15 +1,78 @@
-:root { color-scheme: light dark; font: 14px/1.5 system-ui, sans-serif; }
-body { margin: 0; padding: 12px; }
-header { display: flex; gap: 6px; }
-select { flex: 1; min-width: 0; }
-#askForm { display: flex; gap: 6px; margin-top: 8px; }
-#question { flex: 1; min-width: 0; padding: 4px 6px; }
-button { padding: 4px 12px; cursor: pointer; }
-#meta { font-size: 12px; opacity: 0.7; margin: 6px 0; }
-#status { font-size: 12px; margin: 6px 0; min-height: 1em; }
-#status.error { color: #d33; white-space: pre-wrap; }
-#output h2 { font-size: 16px; margin: 16px 0 6px; }
-#output h3 { font-size: 14px; margin: 12px 0 4px; }
-#output ul, #output ol { padding-left: 20px; margin: 4px 0; }
-#output li { margin: 3px 0; }
-#output code { font-size: 12px; padding: 0 3px; background: rgba(127,127,127,0.15); border-radius: 3px; }
+body { margin: 0; font-size: 14px; line-height: 1.5; }
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px 10px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.row { display: flex; gap: 6px; margin: 0; }
+.row select, .row input { flex: 1; min-width: 0; }
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+.meta a { color: var(--muted); }
+.meta a:hover { color: var(--accent); }
+
+#status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 18px;
+  padding: 10px 16px 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+#status.busy::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: 0.25; } }
+#status.error { color: var(--error); white-space: pre-wrap; }
+
+/* Summary text: tuned for reading. */
+#output { padding: 2px 16px 40px; font-size: 15px; line-height: 1.65; }
+#output:empty::before {
+  content: 'Click Summarize, or ask a question about this page.';
+  display: block;
+  padding: 32px 8px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+/* The Markdown renderer shifts levels by one: ## -> h3, ### -> h4. */
+#output h2, #output h3 {
+  margin: 26px 0 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+#output h4 { margin: 20px 0 4px; font-size: 15.5px; font-weight: 700; }
+#output h5 { margin: 16px 0 4px; font-size: 15px; font-weight: 700; }
+#output > :first-child { margin-top: 14px; }
+#output p { margin: 0 0 10px; }
+#output ul, #output ol { margin: 4px 0 12px; padding-left: 18px; }
+#output li { margin: 6px 0; }
+#output li::marker { color: var(--muted); }
+#output strong { font-weight: 700; }
+#output code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(127, 127, 127, 0.14);
+  font: 13px var(--mono);
+}

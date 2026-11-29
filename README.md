@@ -64,3 +64,5 @@ node test/summarize-live.mjs <hn thread url> [model]  # full run against Ollama
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+The font [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) (Braille Institute) is included under the SIL Open Font License. See [fonts/OFL.txt](fonts/OFL.txt).

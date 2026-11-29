@@ -11,7 +11,8 @@ let controller = null;
 
 function setStatus(text, isError = false) {
   $('status').textContent = text;
-  $('status').className = isError ? 'error' : '';
+  // While a run is active, the status shows a pulsing dot.
+  $('status').className = isError ? 'error' : controller ? 'busy' : '';
 }
 
 async function refresh() {
@@ -96,6 +97,7 @@ async function run(question) {
     } else setStatus(e.message, true);
   } finally {
     controller = null;
+    $('status').classList.remove('busy');
     $('run').hidden = false;
     $('ask').disabled = false;
     $('stop').hidden = true;
