@@ -50,3 +50,7 @@ npm test                                              # unit tests
 node test/extract-live.mjs <thread url>               # load a real thread
 node test/summarize-live.mjs <hn thread url> [model]  # full run against Ollama
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
