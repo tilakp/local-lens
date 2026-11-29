@@ -54,9 +54,9 @@ async function run(question) {
   let profile = pageProfile;
   let runSettings = settings;
   if (question) {
-    const { prompt, chunkPrompt } = askPrompts(question);
+    const { prompt, chunkPrompt, partChars } = askPrompts(question);
     profile = { ...pageProfile, prompt };
-    runSettings = { ...settings, chunkPrompt };
+    runSettings = { ...settings, chunkPrompt, partChars };
   }
   const url = tab.url;
   controller = new AbortController();

@@ -8,9 +8,9 @@ const [url, model = DEFAULT_SETTINGS.model, numCtx = DEFAULT_SETTINGS.numCtx] = 
 const settings = { ...DEFAULT_SETTINGS, model, numCtx: Number(numCtx) };
 let profile = settings.profiles[0];
 if (process.env.QUESTION) {
-  const { prompt, chunkPrompt } = askPrompts(process.env.QUESTION);
+  const { prompt, chunkPrompt, partChars } = askPrompts(process.env.QUESTION);
   profile = { ...profile, prompt };
-  settings.chunkPrompt = chunkPrompt;
+  Object.assign(settings, { chunkPrompt, partChars });
 }
 const t0 = Date.now();
 const thread = await extractHackerNews(url, { fetch, maxComments: settings.maxComments });
