@@ -1,4 +1,6 @@
-# Local Lens
+<p align="center"><img src="icons/icon128.png" width="96" height="96" alt="Local Lens icon"></p>
+
+<h1 align="center">Local Lens</h1>
 
 A Chrome extension that summarizes web pages and discussions with a local LLM through [Ollama](https://ollama.com). Page content goes only to Ollama on your computer.
 
