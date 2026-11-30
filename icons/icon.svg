@@ -1,7 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<rect x="4" y="4" width="120" height="120" rx="28" fill="#141432"/>
-<g style="isolation:isolate">
-<circle cx="64" cy="48" r="30" fill="#ffb020" style="mix-blend-mode:screen"/>
-<circle cx="47" cy="77" r="30" fill="#ff3b5c" style="mix-blend-mode:screen"/>
-<circle cx="81" cy="77" r="30" fill="#2f8cff" style="mix-blend-mode:screen"/>
-</g></svg>
+<!-- Local Lens app icon: the toolbar glyph in white on the accent color. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#5b4ee6"/>
+  <g transform="translate(20 20) scale(3.6667)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+    <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+    <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+    <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+    <circle cx="12" cy="8.6" r="1.6" fill="#fff"/>
+    <circle cx="8.6" cy="14.6" r="1.6" fill="#fff"/>
+    <circle cx="15.4" cy="14.6" r="1.6" fill="#fff"/>
+  </g>
+</svg>

@@ -69,3 +69,5 @@ node test/summarize-live.mjs <hn thread url> [model]  # full run against Ollama
 MIT. See [LICENSE](LICENSE).
 
 The fonts [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next), [Lexend](https://github.com/googlefonts/lexend), and [Literata](https://github.com/googlefonts/literata) are included under the SIL Open Font License. See [fonts/licenses/](fonts/licenses/).
+
+The icon is based on [Lucide](https://lucide.dev) (`scan-text`), under the ISC License. See [icons/LICENSE-lucide.txt](icons/LICENSE-lucide.txt). To render the PNGs again, run `icons/build.sh`.

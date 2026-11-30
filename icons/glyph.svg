@@ -1,0 +1,13 @@
+<!-- Local Lens toolbar glyph: a scan frame with three dots, the left, right,
+     and neutral views. Drawn in the Lucide style (24 px grid, 2 px round
+     strokes). The view box is cropped to 20 px so the glyph has the same
+     size as Chrome's own toolbar icons. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="2 2 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#474747">
+  <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+  <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+  <circle cx="12" cy="8.6" r="1.6" fill="currentColor"/>
+  <circle cx="8.6" cy="14.6" r="1.6" fill="currentColor"/>
+  <circle cx="15.4" cy="14.6" r="1.6" fill="currentColor"/>
+</svg>
